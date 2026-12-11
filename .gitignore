@@ -1,0 +1,17 @@
+node_modules/
+dist/
+work-docs/
+public/images/opt/
+.shots/
+.npm-cache/
+00*
+
+# 本地私有文章：只在本机预览，不提交、不推送（npm run private-post）
+content/posts/private/
+public/images/private/
+
+# 部署配置（服务器地址、私钥路径），只留在本机
+.deploy.env
+# 图片清单是构建产物（npm run images / 构建前自动生成）
+src/data/image-manifest.json
+.tmp/

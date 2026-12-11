@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>字体候选 · Axolotl King</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=DM+Sans:wght@400..700&family=Nunito+Sans:wght@400..700&family=Manrope:wght@400..700&family=Figtree:wght@400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Noto+Sans+SC:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <style>
+      :root {
+        --paper: #ffffff;
+        --ink: #111111;
+        --ink-read: #222222;
+        --muted: #6f6f6f;
+        --line: #e4e4e4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 48px 40px 120px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Noto Sans SC', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+      }
+
+      .lede {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin: 0 0 40px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .lede b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .card {
+        padding: 40px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        margin-bottom: 24px;
+      }
+
+      .tag .name {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .tag .pick {
+        margin-left: auto;
+        cursor: pointer;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .tag .pick:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      .title {
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin: 0 0 20px;
+        line-height: 1.25;
+      }
+
+      .body p {
+        font-size: 19px;
+        line-height: 1.85;
+        font-weight: 400;
+        color: var(--ink-read);
+        margin: 0 0 1.2em;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 82px 1fr;
+        gap: 24px;
+        align-items: baseline;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px dashed var(--line);
+      }
+
+      .row .date {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .row .rowtitle {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .row .rowtitle .en {
+        font-weight: 600;
+      }
+
+      .chosen {
+        margin-top: 32px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="lede">
+        <b>英文字体候选</b>：每块只有西文不同，中文一律 Noto Sans SC，正文 19px / 1.85，标题 600。
+        <br />
+        看上哪个点右侧 <b>pick this</b>，我再把它接进 index.css。
+      </p>
+
+      <div id="cards"></div>
+
+      <p class="chosen" id="chosen"></p>
+    </div>
+
+    <script>
+      const EN = [
+        { name: 'Google Sans', note: '当前。Google 自家，几何圆角，和 Noto Sans SC 同源' },
+        { name: 'DM Sans', note: '最接近 Google Sans 的免费字，收笔更圆一点' },
+        { name: 'Nunito Sans', note: '端点明显圆润，气质偏暖' },
+        { name: 'Manrope', note: '半圆角，偏技术感，数字好看' },
+        { name: 'Figtree', note: '友好型几何，字腔开，混排稳' },
+        { name: 'Plus Jakarta Sans', note: '转角圆、略俏皮，标题出彩' },
+      ]
+
+      const TITLE = '猛虎与蔷薇，以及 Agent 的一场狂热'
+      const P1 =
+        'Agent 无限狂飙，帮我们解决了工程中的绝大多数问题。往往有了一个方向和一个终点，就可以宣告一个问题将会在几轮 prompt 之后结束了。我需要做的就是漫长的等待。'
+      const P2 =
+        '但反过来想，我抵制 AI 助学、拒绝 AI 写作，是不是也像智能手机时代的老人呢？The model is fast, the end is far. 谁知道呢。'
+
+      const html = EN.map(({ name, note }) => `
+        <section class="card">
+          <div class="tag">
+            <span class="name">${name}</span>
+            <span>${note}</span>
+            <span class="pick" data-font="${name}">pick this</span>
+          </div>
+          <div style="font-family: '${name}', 'Noto Sans SC', sans-serif">
+            <h2 class="title">${TITLE}</h2>
+            <div class="body">
+              <p>${P1}</p>
+              <p>${P2}</p>
+            </div>
+            <div class="row">
+              <span class="date">2026-10-24</span>
+              <span class="rowtitle">团队协作里的沉默成本 <span class="en">vibe coding</span></span>
+            </div>
+          </div>
+        </section>
+      `).join('')
+
+      document.getElementById('cards').innerHTML = html
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pick')
+        if (!btn) return
+        document.getElementById('chosen').textContent = '选中：' + btn.dataset.font
+      })
+    </script>
+  </body>
+</html>

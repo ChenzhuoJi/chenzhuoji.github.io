@@ -1,0 +1,87 @@
+/* 首页：90 年代个人主页
+   index.css 的 reset 把所有元素默认样式清零了，这里只把它们原样还回去，
+   除此之外不加任何装饰。全部规则都挂在 .retro 下，不影响站内其它页面。 */
+
+html.retro-root {
+  background: #fff;
+  color-scheme: light;
+}
+
+html.retro-root body {
+  background: #fff;
+  color: #000;
+}
+
+.retro {
+  min-height: 100vh;
+  background: #fff;
+  color: #000;
+  /* 与站内同一套字体栈（Google Sans / Noto Sans SC 等，见 index.css 的 --font-body） */
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-rendering: auto;
+}
+
+/* 640px ≈ 当年 800×600 屏幕上的正文宽度 */
+.retro__body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+}
+
+.retro h1 {
+  margin: 0.67em 0;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.retro h2 {
+  margin: 0.83em 0;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.retro p {
+  margin: 1em 0;
+}
+
+.retro ul,
+.retro ol {
+  margin: 1em 0;
+  padding-left: 40px;
+  list-style: disc outside;
+}
+
+.retro ol {
+  list-style: decimal outside;
+}
+
+.retro li {
+  margin: 0.25em 0;
+}
+
+.retro small {
+  font-size: 0.85em;
+}
+
+.retro hr {
+  margin: 1.25em 0;
+  border: 0;
+  border-top: 1px solid #999;
+}
+
+.retro a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.retro a:visited {
+  color: #551a8b;
+}
+
+.retro :focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 1px;
+}

@@ -1,0 +1,9 @@
+# 统一按 LF 检出（Windows 上哪怕系统 core.autocrlf=true 也不会把源码变成 CRLF）
+* text=auto eol=lf
+
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.svg filter=lfs diff=lfs merge=lfs -text

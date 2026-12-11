@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Axolotl King：文章与照片。" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="application-name" content="Axolotl King" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Axolotl King" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+
+    <!-- 字体：Google Fonts API。西文 Google Sans、中文 Noto Sans SC，
+         同一套栈里按字形回退（Google Sans 没有汉字）。
+         走 .cn 域名（fonts.gstatic.cn），大陆不挂梯子也能拿到；加载失败时退回 .com。 -->
+    <link rel="preconnect" href="https://fonts.googleapis.cn" />
+    <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.cn/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Noto+Sans+SC:wght@300..700&display=swap"
+      onerror="this.onerror=null;this.href=this.href.replace('.cn/', '.com/')"
+    />
+
+    <title>Axolotl King</title>
+
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('blog-theme')
+          var dark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0e0e0e' : '#ffffff')
+        } catch (e) {}
+      })()
+    </script>
+
+    <!-- 英文自托管于 public/fonts/（见 src/fonts.css）；正文/标题字体走 Google Fonts。 -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

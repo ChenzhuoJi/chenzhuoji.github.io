@@ -317,6 +317,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* 桌面端整体按 75% 呈现，等效浏览器页面缩放到 75%；窄屏保持原尺寸 */
+@media (min-width: 721px) {
+  html {
+    zoom: 0.75;
+  }
+
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -428,6 +436,14 @@ button {
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--paper);
+}
+
+/* 桌面端 html 缩放到 75% 后，vh 也会随之缩放；放大回来让短页页脚仍贴底 */
+@media (min-width: 721px) {
+  .page-shell {
+    min-height: 133.3333vh;
+    min-height: 133.3333dvh;
+  }
 }
 
 .site-wrap {

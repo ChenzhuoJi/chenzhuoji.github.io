@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync } from 'fs'
+import { existsSync, readFileSync, writeFileSync, readdirSync } from 'fs'
 import { join, resolve } from 'path'
 import matter from 'gray-matter'
 
@@ -7,7 +7,11 @@ const distDir = resolve(process.cwd(), 'dist')
 
 const posts = []
 
-for (const file of readdirSync(contentDir).filter((f) => f.endsWith('.md'))) {
+const files = existsSync(contentDir)
+  ? readdirSync(contentDir).filter((f) => f.endsWith('.md'))
+  : []
+
+for (const file of files) {
   const raw = readFileSync(join(contentDir, file), 'utf-8')
   const { data } = matter(raw)
   if (data.draft) continue

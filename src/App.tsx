@@ -5,7 +5,8 @@ import BaseLayout from './layouts/BaseLayout'
 import Home from './pages/Home'
 import Post from './pages/Post'
 import AllPosts from './pages/AllPosts'
-import Gallery from './pages/Gallery'
+import Projects from './pages/Projects'
+import Project from './pages/Project'
 import NotFound from './pages/NotFound'
 
 // 旧落地页不参与首屏，单独切出去
@@ -25,12 +26,13 @@ export default function App() {
               </Suspense>
             }
           />
-          {/* 首页是 90 年代个人主页，同样不套站内的页眉页脚 */}
-          <Route index element={<Home />} />
           <Route element={<BaseLayout />}>
+            {/* 首页正文仍是 90 年代个人主页，但页眉、页脚、主题与站内共用 */}
+            <Route index element={<Home />} />
             <Route path="posts" element={<AllPosts />} />
             <Route path="posts/:slug" element={<Post />} />
-            <Route path="gallery" element={<Gallery />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="projects/:slug" element={<Project />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

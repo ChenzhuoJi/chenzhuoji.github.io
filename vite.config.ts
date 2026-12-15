@@ -27,7 +27,7 @@ export default defineConfig({
         orientation: 'any',
         scope: '/',
         start_url: '/',
-        categories: ['blog', 'photo'],
+        categories: ['blog'],
         icons: [
           { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -35,7 +35,6 @@ export default defineConfig({
         ],
         shortcuts: [
           { name: '记 · 全部文章', short_name: '记', url: '/posts' },
-          { name: '影 · 照片和画', short_name: '影', url: '/gallery' },
         ],
       },
       workbox: {
@@ -52,6 +51,7 @@ export default defineConfig({
           /^\/404\.html$/,
           /^\/images\//,
           /^\/fonts\//,
+          /^\/files\//,
         ],
         cleanupOutdatedCaches: true,
         clientsClaim: true,

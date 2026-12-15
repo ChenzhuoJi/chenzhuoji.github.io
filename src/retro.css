@@ -1,34 +1,48 @@
 /* 首页：90 年代个人主页
    index.css 的 reset 把所有元素默认样式清零了，这里只把它们原样还回去，
-   除此之外不加任何装饰。全部规则都挂在 .retro 下，不影响站内其它页面。 */
-
-html.retro-root {
-  background: #fff;
-  color-scheme: light;
-}
-
-html.retro-root body {
-  background: #fff;
-  color: #000;
-}
+   除此之外不加任何装饰。全部规则都挂在 .retro 下，不影响站内其它页面。
+   页眉、页脚、主题与站内共用，所以颜色一律走 token，跟随暗色模式。 */
 
 .retro {
-  min-height: 100vh;
-  background: #fff;
-  color: #000;
+  color: var(--ink);
   /* 与站内同一套字体栈（Google Sans / Noto Sans SC 等，见 index.css 的 --font-body） */
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
   letter-spacing: normal;
   text-rendering: auto;
 }
 
-/* 640px ≈ 当年 800×600 屏幕上的正文宽度 */
+/* 两栏各占一半，铺满 .site-wrap：左栏和页眉站名、页脚对齐同一条竖直基准，
+   不再在 1280px 里另外居中缩进。栏间只靠 gap 分开，不画竖线。 */
 .retro__body {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+  align-items: start;
+  padding: 2rem 0 4rem;
+}
+
+/* 两栏顶部对齐：各自第一个标题不留上外边距（页脚不参与） */
+.retro__col--intro > :first-child,
+.retro__col--content > :first-child {
+  margin-top: 0;
+}
+
+.retro__footer {
+  grid-column: 1 / -1;
+}
+
+/* 窄屏退回单栏 */
+@media (max-width: 720px) {
+  .retro__body {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .retro__footer {
+    grid-column: auto;
+  }
 }
 
 .retro h1 {
@@ -69,19 +83,16 @@ html.retro-root body {
 .retro hr {
   margin: 1.25em 0;
   border: 0;
-  border-top: 1px solid #999;
+  border-top: 1px solid var(--line);
 }
 
+/* 蓝色下划线链接在暗色下不可读，改用全站唯一被批准的彩色 */
 .retro a {
-  color: #0000ee;
+  color: var(--crystal);
   text-decoration: underline;
 }
 
-.retro a:visited {
-  color: #551a8b;
-}
-
 .retro :focus-visible {
-  outline: 1px dotted #000;
+  outline: 1px dotted var(--ink);
   outline-offset: 1px;
 }

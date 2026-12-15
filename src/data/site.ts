@@ -3,7 +3,7 @@ export const site = {
   /** 首页与标题里用的短名 */
   handle: 'AxoKing',
   since: 2026,
-  description: 'Axolotl King：文章与照片。',
+  description: 'Axolotl King：只写文章。',
 
   /** 页脚图标：只有这里列出的才会出现 */
   social: [

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 本地私有文章：把文章移进 content/posts/private/（已被 .gitignore 忽略），
- * 只留在本机预览，不提交、不推送。
+ * 私有文章：把文章移进 content/posts/private/（已被 .gitignore 忽略），
+ * 不提交、不推送，dev 与线上都不展示——只是留在磁盘上的存档。
  *
  * 用法：
  *   npm run private-post -- list             # 看当前有哪些私有文章
@@ -89,7 +89,7 @@ function hide(input) {
   if (isTracked(relPath)) {
     git(['rm', '--cached', '--quiet', '--', relPath])
     console.log(`✓ ${file} 已移入 content/posts/private/，并从 git 索引移除。`)
-    console.log('  本地仍可预览；提交这次删除后，远程和线上站点里那一篇才会消失。')
+    console.log('  站点上不再展示（dev 与线上一致）；提交后远程也不包含它。')
   } else {
     console.log(`✓ ${file} 已移入 content/posts/private/（本来就没被跟踪，不会推送）。`)
   }
@@ -114,13 +114,14 @@ function restore(input) {
 }
 
 function help() {
-  console.log(`本地私有文章（不提交、不推送）
+  console.log(`私有文章存档（不提交、不推送、任何环境都不展示）
 
   npm run private-post -- list            看当前有哪些私有文章
   npm run private-post -- hide <文章>     移入 content/posts/private/
   npm run private-post -- restore <文章>  移回 content/posts/ 并加入索引
 
 文章名可写 poem、poem.md 或 content/posts/poem.md。
+私有文章在 dev 和线上都不展示；想看内容直接打开 content/posts/private/ 里的 .md。
 私有文章的配图放 public/images/private/（已忽略），正文引用 /images/private/xxx。`)
 }
 

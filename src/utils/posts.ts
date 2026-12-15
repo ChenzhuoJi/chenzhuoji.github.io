@@ -1,24 +1,14 @@
 import matter from 'gray-matter'
 import type { Post, PostMeta, SearchIndex } from '../types'
 
-// 公开文章：永远打包。
-const publicModules = import.meta.glob('/content/posts/*.md', {
+// 只有 content/posts/*.md 会被打包。
+// 私有文章（content/posts/private/，已被 .gitignore 忽略）一律不加载：
+// dev 与线上看到的都是同一份公开内容，私有文章只在磁盘上留档。
+const modules: Record<string, unknown> = import.meta.glob('/content/posts/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 })
-
-// 私有文章只在 `npm run dev` 里加载；生产构建时整段被静态剔除，
-// 连正文都不会进入 bundle（不是运行时过滤）。
-const privateModules = import.meta.env.DEV
-  ? import.meta.glob('/content/posts/private/**/*.md', {
-      query: '?raw',
-      import: 'default',
-      eager: true,
-    })
-  : {}
-
-const modules: Record<string, unknown> = { ...publicModules, ...privateModules }
 
 function slugFromPath(path: string): string {
   return path.split('/').pop()?.replace(/\.md$/, '') ?? ''

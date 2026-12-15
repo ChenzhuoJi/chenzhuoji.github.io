@@ -31,7 +31,7 @@ posts.sort((a, b) => {
 // 部署时可通过 SITE_URL 覆盖（npm run deploy 会读取 .deploy.env）
 const siteUrl = (process.env.SITE_URL || 'https://chenzhuoji.github.io').replace(/\/+$/, '')
 const title = 'Axolotl King'
-const description = 'Axolotl King：文章与照片。'
+const description = 'Axolotl King：只写文章。'
 
 const items = posts
   .map(
